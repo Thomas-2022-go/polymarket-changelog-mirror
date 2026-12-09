@@ -6,6 +6,14 @@
 
 > Important changes to Polymarket prediction markets, including the CLOB, APIs, web application, and mobile applications.
 
+**Dec 9, 2026**
+
+Holding Rewards rate increases to 5%
+
+At **00:00 UTC on December 9, 2026**, the annualized Holding Rewards rate is scheduled to increase from **3.25% to 5%** in all markets with Holding Rewards enabled. The rate is variable and subject to change at Polymarket's discretion.
+
+See [Holding Rewards](https://docs.polymarket.com/concepts/positions-tokens.md#holding-rewards) for how rewards are calculated and paid.
+
 **Dec 4, 2026**
 
 Upcoming: Deposit Wallet withdrawal delay increases to 48 hours

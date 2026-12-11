@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.polymarket.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.polymarket.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -5,6 +13,15 @@
 # Predictions Changelog
 
 > Important changes to Polymarket prediction markets, including the CLOB, APIs, web application, and mobile applications.
+
+**Dec 11, 2026**
+
+CLOB price history endpoints removed
+
+`GET /prices-history` and `POST /batch-prices-history` on the CLOB API now
+return `410 Gone`. Read price history from the Data API's
+[`GET /v2/prices-history`](https://docs.polymarket.com/api-reference/markets/get-a-tokens-price-history),
+which replaced them in September.
 
 **Dec 9, 2026**
 

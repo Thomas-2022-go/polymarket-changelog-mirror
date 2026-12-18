@@ -41,7 +41,7 @@ which replaced them in September.
 
 CLOB API updates: crypto taker delay, order book hash and approvals
 
-### Dec 18: Crypto Taker Delay Drops to 100 ms
+### Dec 18: Crypto Taker Delay and Order Book Hash
 
 **Maintenance window: December 18, 2026, 10:00–11:00 am ET (15:00–16:00 UTC).**
 
@@ -49,25 +49,37 @@ Crypto markets launch on NEX with the current **150 ms** taker delay. We plan
 to lower it to **100 ms** during this window. Delays on other markets stay the
 same.
 
-### Dec 29: Order Book Hash and pUSD Approvals
+The hash change has moved from December 29 to December 18. If you use hashes
+to detect missed updates, switch to sequence numbers before the December 18
+window. Skip hash verification when `hash` is empty.
+
+> [tab] TypeScript
+>
+> Read `sequence` when present on the book snapshot or on each entry in
+> `priceChanges`.
+
+> [tab] Python
+>
+> Read `sequence` when present on the book snapshot or on each entry in
+> `price_changes`.
+
+> [tab] API
+>
+> Use `epoch` and `seq` on live `book` messages and on each entry in
+> `price_changes`. During the December 18 window, `hash` stays in both
+> payloads and its value becomes `""`.
+
+We plan to add `epoch` (string) and `seq` (integer) to each `book` in initial
+and added subscription snapshots once the hash change takes effect. Update
+strict parsers to accept both fields. During rollout, an empty `hash` can
+still appear on snapshots without sequencing fields.
+
+See [Keep a Local Order Book in Sync](https://docs.polymarket.com/market-data/realtime-data.md#keep-a-local-order-book-in-sync)
+for recovery steps.
+
+### Dec 29: Only Maximum pUSD Approvals Will Be Accepted
 
 **Maintenance window: December 29, 2026, 10:00–11:00 am ET (15:00–16:00 UTC).**
-
-#### Order Book Hash Becomes an Empty String
-
-The `hash` field on market-channel `book` messages and `price_changes[]`
-entries will become `""`. The field stays in the payload. Removing hash
-calculations helps the feed keep up as volume grows.
-
-If you check book hashes today, switch to `epoch` and `seq` to detect missed
-updates. They go live with NEX on **December 14**, and NEX keeps populating
-`hash` until the December 29 window, giving you time to switch.
-
-The latest TypeScript and Python SDKs already support sequencing. See
-[Market Feed Sequencing](https://docs.polymarket.com/nex/market-feed-sequencing.md) for examples and reference
-code.
-
-#### Only Maximum pUSD Approvals Will Be Accepted
 
 Partial pUSD allowances are supported at launch, but from December 29 only
 the maximum allowance will be accepted. Orders from wallets with a partial
